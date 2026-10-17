@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {loadTS} from './test-module.mjs';
+const {matchStatistics,matchSubstitutions}=await loadTS('lib/match-statistics.ts');
+const {normalizeMatch}=await loadTS('lib/match.ts');
+if(!process.argv[2])throw Error('Usage: node scripts/check-match-statistics.mjs <provider-summary.json>');
+const raw=JSON.parse(await readFile(process.argv[2],'utf8'));
+const normalized=normalizeMatch(raw),stats=normalized.statistics;
+assert.equal(stats.teams[0].home,true);
+for(const key of ['totalShots','shotsOnTarget','blockedShots','wonCorners','saves','yellowCards','redCards','accuratePasses'])assert.ok(stats.rows.some(r=>r.key===key));
+assert.equal(stats.rows.find(r=>r.key==='shotsOnTarget').values.reduce((a,b)=>a+b,0),10);
+assert.ok(normalized.substitutions.length>5);
+for(const change of normalized.substitutions){const team=normalized.rosters.find(t=>t.id===change.teamId);assert.equal(team.players.find(p=>p.id===change.incoming.id).replacedPlayer.id,change.outgoing.id);assert.equal(team.players.find(p=>p.id===change.outgoing.id).replacedBy.id,change.incoming.id);}
+const roster=()=>[{id:'1',players:[{id:'a',name:'Entra'},{id:'b',name:'Sale'}]}];
+const event={id:'s1',type:{type:'substitution'},text:'Cambio, entra al campo Entra sustituyendo a Sale.',team:{id:'1'},clock:{displayValue:"70'"},participants:[{athlete:{id:'b',displayName:'Sale'}},{athlete:{id:'a',displayName:'Entra'}}]};
+assert.equal(matchSubstitutions({keyEvents:[event,event]},roster()).length,1);
+assert.equal(matchSubstitutions({keyEvents:[event]},roster())[0].incoming.id,'a','Read explicit names, not participant order');
+assert.equal(matchSubstitutions({keyEvents:[{...event,text:'Cambio confirmado'}]},roster()).length,0,'Never invent a substitution pairing');
+assert.equal(matchSubstitutions({keyEvents:[{...event,team:{id:'other'}}]},roster()).length,0);
+const sparse={header:{competitions:[{competitors:[{team:{id:'1'},homeAway:'home'},{team:{id:'2'},homeAway:'away'}]}]},boxscore:{teams:[{team:{id:'1'},statistics:[{name:'shotsOnTarget',displayValue:'0'}]}]}};
+assert.deepEqual(matchStatistics(sparse).rows[0].values,[0,null]);
+console.log(`Statistics and substitutions passed: ${stats.rows.length} published stats; ${normalized.substitutions.length} verified changes from archived provider match.`);

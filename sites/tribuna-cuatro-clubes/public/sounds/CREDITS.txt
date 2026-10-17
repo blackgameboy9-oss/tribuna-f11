@@ -1,0 +1,25 @@
+Tribuna F11 — match alerts, revision 2
+
+Goal: "Gol_Ses2.wav" by freesound
+https://freesound.org/people/freesound/sounds/25304/
+License: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+Source: public HQ MP3 preview. Edited: excerpt 0.64–3.84 seconds, filters, loudness reduction and fades.
+
+Penalty and red card: "Referee whistle sound.wav" by Rosa-Orenes256
+https://freesound.org/people/Rosa-Orenes256/sounds/538422/
+License: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+Source: public HQ MP3 preview. Edited: filtering, lower loudness, edge fades; two spaced whistles for red card.
+
+Revision 3 — goal alert requested by the site owner:
+Diego Maradona celebrating Luis Suárez's goal against England (2014), De Zurda / teleSUR.
+Source clip: https://www.facebook.com/61574052356774/videos/1002674801968423/
+Excerpt: 12.10–14.50 seconds, vocal goal reaction only; filtered, reduced loudness, fades.
+This clip is not CC0. The CC0 notices above apply only to the Freesound recordings.
+
+Revision 3 — distinct red-card whistle:
+"Referee whistle blow, gymnasium.wav" by SpliceSound / Julian Evans
+https://freesound.org/people/SpliceSound/sounds/218318/
+License: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+Edited: short excerpt, pitch lowered, filtering, reduced loudness, two blows spaced 0.91 s apart.
+
+Revision 4: same Maradona source, excerpt extended to 12.10–16.30 seconds (4.2 s), same loudness target and a 0.45 s fade-out.

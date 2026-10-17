@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {loadTS} from './test-module.mjs';
+const {normalizeMatch}=await loadTS('lib/match.ts');
+const {playerCardTotals}=await loadTS('lib/player-cards.ts');
+const roster={team:{id:'1',displayName:'Local'},homeAway:'home',roster:[{athlete:{id:'a',displayName:'Titular'},starter:true,stats:[{name:'yellowCards',value:1}]},{athlete:{id:'b',displayName:'Suplente'},starter:false},{athlete:{id:'c',displayName:'Sin tarjeta'},starter:true}]};
+const card=(id,player,kind,team='1')=>({id,team:{id:team},type:{type:kind},participants:[{athlete:{id:player}}],clock:{displayValue:"65'"}});
+const yellow=card('y','a','yellow-card'),red=card('r','b','red-card'),second=card('s','a','second-yellow-card');
+const data={header:{competitions:[{competitors:[{team:{id:'1'},homeAway:'home'},{team:{id:'2'},homeAway:'away'}]}]},rosters:[roster],keyEvents:[yellow,red,second,card('other','c','yellow-card','2'),card('coach','unknown','yellow-card')],commentary:[{play:yellow},{play:second}]};
+const players=normalizeMatch(data).rosters[0].players;
+assert.equal(players[0].cards.yellow,2);assert.equal(players[0].cards.red,1);assert.equal(players[0].cards.secondYellow,true);assert.equal(players[0].cards.events.length,2,'Do not duplicate key events also present in commentary');
+assert.equal(players[1].cards.red,1,'Bench player can receive a card');assert.equal(players[2].cards.yellow,0,'Do not assign opponent or staff cards');
+assert.equal(playerCardTotals({stats:[{name:'yellowCards',displayValue:'1'},{name:'redCards',value:1}]}).red,1);
+assert.equal(playerCardTotals({stats:[{name:'yellowCards',value:-2}]}).yellow,0);
+assert.equal(normalizeMatch({...data,keyEvents:[],commentary:[]}).rosters[0].players[0].cards.yellow,1,'Published player totals remain available without commentary');
+console.log('Lineup cards passed: starters, bench, direct red, second yellow, deduplication, team attribution and totals fallback.');

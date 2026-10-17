@@ -1,0 +1,8 @@
+/* Shared installation/push worker. Live football always uses the network. */
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('push',event=>{event.waitUntil((async()=>{let payload={};try{payload=event.data?.json()||{}}catch{}const title=String(payload.title||'Tribuna F11').slice(0,140),body=String(payload.body||'Hay novedades de tus clubes.').slice(0,350);let url='/';try{const candidate=new URL(payload.url||'/',self.location.origin);if(candidate.origin===self.location.origin&&candidate.pathname==='/')url=candidate.pathname+candidate.search;}catch{}
+ await self.registration.showNotification(title,{body,tag:String(payload.id||'tribuna-update').slice(0,180),renotify:false,silent:payload.silent!==false,data:{url},icon:'/icons/tribuna-192.png'});
+ const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const client of clients)client.postMessage({type:'tribuna-push',alert:{id:payload.id,title,body,url}});
+})());});
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{let url=new URL('/',self.location.origin);try{const candidate=new URL(event.notification.data?.url||'/',self.location.origin);if(candidate.origin===self.location.origin&&candidate.pathname==='/')url=candidate;}catch{}const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const client of windows){if(new URL(client.url).origin!==url.origin)continue;await client.navigate(url.href);return client.focus();}return self.clients.openWindow(url.href);})());});

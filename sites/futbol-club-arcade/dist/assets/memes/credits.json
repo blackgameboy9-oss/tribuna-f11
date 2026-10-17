@@ -1,0 +1,186 @@
+{
+  "notes": "Short native H.264 clips with newly composed synthesized arcade effects, encoded as AAC. These effects are not the original dialogue or voices.",
+  "clips": {
+    "maradona": {
+      "source_page": "https://tenor.com/view/maradona-pelotudo-viejo-interview-gif-15096282",
+      "source_media": "https://media.tenor.com/xiJ14zcBuCoAAAPo/maradona-pelotudo-viejo-interview.mp4"
+    },
+    "messi-bobo": {
+      "source_page": "https://tenor.com/view/messi-bobo-que-miras-bobo-anda-pa-alla-messi-mundial-bobo-bobo-messi-gif-27221233",
+      "source_media": "https://media.tenor.com/cId3KQiMO2sAAAPo/messi-bobo-que-miras-bobo-anda-pa-alla-messi-mundial-bobo.mp4"
+    },
+    "ronaldinho": {
+      "source_page": "https://tenor.com/search/ronaldinho-smile-gifs",
+      "source_media": "https://media.tenor.com/QWFK0WwMtd8AAAPo/ronaldinho-smile.mp4"
+    },
+    "neymar": {
+      "source_page": "https://tenor.com/search/neymar-camera-gifs",
+      "source_media": "https://media.tenor.com/tzcPFlJAsY8AAAPo/neymar-neymar-jr.mp4"
+    },
+    "guardiola": {
+      "source_page": "https://tenor.com/search/guardiola-drinking-water-gifs",
+      "source_media": "https://media.tenor.com/5ikaANda6gEAAAPo/pep-drinking-water-bottle.mp4"
+    },
+    "cristiano": {
+      "source_page": "https://tenor.com/search/cristiano-ronaldo-celebration-gifs",
+      "source_media": "https://media.tenor.com/OAjoaKWbc38AAAPo/i-cant-hear-you-cristiano-ronaldo.mp4"
+    },
+    "dibu": {
+      "source_page": "https://tenor.com/search/dibu-dance-gifs",
+      "source_media": "https://media.tenor.com/Fj-fKerBjbIAAAPo/dibu-martinez-baile.mp4"
+    },
+    "maradona-goal": {
+      "source_page": "https://tenor.com/search/maradona-goal-gifs",
+      "source_media": "https://media.tenor.com/6Uqr4IcoEMcAAAPo/unstoppable.mp4",
+      "start_seconds": 5.7
+    },
+    "diego-intro": {
+      "source_page": "https://tenor.com/search/maradona-goal-gifs",
+      "start_seconds": 0
+    },
+    "mbappe": {
+      "source_page": "https://tenor.com/search/mbappe-laugh-gifs",
+      "source_media": "https://media.tenor.com/7gQkxPeaocYAAAPo/mbappe-mbappe-laugh.mp4"
+    },
+    "mourinho-running": {
+      "source_page": "https://tenor.com/search/mourinho-running-gifs",
+      "source_media": "https://media.tenor.com/TNQioWHCJtgAAAPo/mourinho.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 4.8,
+      "sound_design": "Synthesized arcade effect: fanfare"
+    },
+    "mourinho-i-prefer-not-to-speak": {
+      "source_page": "https://tenor.com/search/mourinho-i-prefer-not-to-speak-gifs",
+      "source_media": "https://media.tenor.com/CAEyorifT40AAAPo/big-trouble-if-i-speak.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 4.8,
+      "sound_design": "Synthesized arcade effect: wah"
+    },
+    "ancelotti-eyebrow": {
+      "source_page": "https://tenor.com/search/ancelotti-eyebrow-gifs",
+      "source_media": "https://media.tenor.com/1aQZyVqxgtwAAAPo/carlo-ancelotti-eyebrow-raise.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 3.15,
+      "sound_design": "Synthesized arcade effect: fanfare"
+    },
+    "guardiola-shocked": {
+      "source_page": "https://tenor.com/search/guardiola-shocked-gifs",
+      "source_media": "https://media.tenor.com/FYNqIuKQDk0AAAPo/pep-man-city.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 2,
+      "sound_design": "Synthesized arcade effect: wah"
+    },
+    "aguero-laugh": {
+      "source_page": "https://tenor.com/search/aguero-laugh-gifs",
+      "source_media": "https://media.tenor.com/lwLbco7zarkAAAPo/sergio-aguero-kun-aguero.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 3.85,
+      "sound_design": "Synthesized arcade effect: wah"
+    },
+    "luis-suarez-laugh": {
+      "source_page": "https://tenor.com/search/luis-suarez-laugh-gifs",
+      "source_media": "https://media.tenor.com/I2UxvEBmWksAAAPo/laughing-luis-su%C3%A1rez.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 3.3,
+      "sound_design": "Synthesized arcade effect: wah"
+    },
+    "mbappe-shocked": {
+      "source_page": "https://tenor.com/search/mbappe-shocked-gifs",
+      "source_media": "https://media.tenor.com/Ya-9G4WE0BoAAAPo/hinatwt.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 2.52,
+      "sound_design": "Synthesized arcade effect: clock"
+    },
+    "neymar-laughing": {
+      "source_page": "https://tenor.com/search/neymar-laughing-gifs",
+      "source_media": "https://media.tenor.com/bSJOLJh6V-0AAAPo/neymar-neymar-jr.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 1.77,
+      "sound_design": "Synthesized arcade effect: fanfare"
+    },
+    "messi-laughing": {
+      "source_page": "https://tenor.com/search/messi-laughing-gifs",
+      "source_media": "https://media.tenor.com/sYLTzv22RHwAAAPo/messi-barber-messi-laughing-barber.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 2.27,
+      "sound_design": "Synthesized arcade effect: fanfare"
+    },
+    "ronaldo-shocked": {
+      "source_page": "https://tenor.com/search/ronaldo-shocked-gifs",
+      "source_media": "https://media.tenor.com/3XlxCfC8wHwAAAPo/ronaldo-cristiano-ronaldo.mp4",
+      "start_seconds": 0.6,
+      "duration_seconds": 4.8,
+      "sound_design": "Synthesized arcade effect: clock"
+    },
+    "zidane-reaction": {
+      "source_page": "https://tenor.com/search/zidane-reaction-gifs",
+      "source_media": "https://media.tenor.com/qJ9CSlcwrB0AAAPo/zidane-confused.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 2.94,
+      "sound_design": "Synthesized arcade effect: bonk"
+    },
+    "gattuso-sometimes-maybe-good": {
+      "source_page": "https://tenor.com/search/gattuso-sometimes-maybe-good-gifs",
+      "source_media": "https://media.tenor.com/78-X8YrsAMoAAAPo/aahh.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 3.25,
+      "sound_design": "Synthesized arcade effect: wah"
+    },
+    "scaloni-reaction": {
+      "source_page": "https://tenor.com/search/scaloni-reaction-gifs",
+      "source_media": "https://media.tenor.com/t2qH2GJ2_RUAAAPo/scaloni.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 2.7,
+      "sound_design": "Synthesized arcade effect: clock"
+    },
+    "gallardo-reaction": {
+      "source_page": "https://tenor.com/search/gallardo-reaction-gifs",
+      "source_media": "https://media.tenor.com/B4xpMVFgwR8AAAPo/hansi-flick-flick.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 2.88,
+      "sound_design": "Synthesized arcade effect: fanfare"
+    },
+    "riquelme-reaction": {
+      "source_page": "https://tenor.com/search/riquelme-reaction-gifs",
+      "source_media": "https://media.tenor.com/83jEFCygUW8AAAPo/riquelme-pidiendo-aliento.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 3.21,
+      "sound_design": "Synthesized arcade effect: fanfare"
+    },
+    "ibrahimovic-laugh": {
+      "source_page": "https://tenor.com/search/ibrahimovic-laugh-gifs",
+      "source_media": "https://media.tenor.com/old2lm5ntk4AAAPo/ibra-smirk-trying-not-to-laugh.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 1.79,
+      "sound_design": "Synthesized arcade effect: fanfare"
+    },
+    "ronaldinho-dance": {
+      "source_page": "https://tenor.com/search/ronaldinho-dance-gifs",
+      "source_media": "https://media.tenor.com/tP7v1dUc2y0AAAPo/ronaldinho-ronaldinho-gaucho.mp4",
+      "start_seconds": 1.2,
+      "duration_seconds": 4.8,
+      "sound_design": "Synthesized arcade effect: fanfare"
+    },
+    "klopp-celebration": {
+      "source_page": "https://tenor.com/search/klopp-celebration-gifs",
+      "source_media": "https://media.tenor.com/TkhWaRMRdX8AAAPo/klopp-jurgen.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 3.7,
+      "sound_design": "Synthesized arcade effect: fanfare"
+    },
+    "maradona-dance": {
+      "source_page": "https://tenor.com/search/maradona-dance-gifs",
+      "source_media": "https://media.tenor.com/-62wCKHVBKwAAAPo/maradona-maradona-dance.mp4",
+      "start_seconds": 0.2,
+      "duration_seconds": 4.8,
+      "sound_design": "Synthesized arcade effect: fanfare"
+    },
+    "gareth-bale-heart": {
+      "source_page": "https://tenor.com/search/gareth-bale-heart-gifs",
+      "source_media": "https://media.tenor.com/aqp1QppNwHwAAAPo/tmzka-bale.mp4",
+      "start_seconds": 0,
+      "duration_seconds": 2.47,
+      "sound_design": "Synthesized arcade effect: fanfare"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "r-2206-wide-v6",
+    "source": "https://www.sol915.com.ar/colon-volvio-a-la-victoria-ante-river-de-la-mano-de-wanchope-abila/",
+    "raw_file": "river-colon22-1.mp4",
+    "preview_start": 0,
+    "preview_duration": 4.9,
+    "reveal_duration": 16.1,
+    "outcome": "miss",
+    "audio": "Original broadcast AAC retained, not dubbed",
+    "review": "Corrected after user review: shot wide, not a save. Original broadcast audio retained."
+  },
+  {
+    "id": "r-2107-a",
+    "source": "https://www.sol915.com.ar/titulo-campeon-colon-le-gano-river-monumental/",
+    "raw_file": "river-colon21-piovi.mp4",
+    "preview_start": 2,
+    "preview_duration": 8.1,
+    "reveal_duration": 37,
+    "outcome": "foul",
+    "audio": "Original broadcast AAC retained, not dubbed",
+    "review": "Frames inspected before and after finish. Preview stops before outcome; reveal includes the result."
+  },
+  {
+    "id": "r-2302-b",
+    "source": "https://www.sol915.com.ar/vegetti-fue-determinante-y-belgrano-gano-frente-a-river/",
+    "raw_file": "river-belgrano23-2.mp4",
+    "preview_start": 0,
+    "preview_duration": 4.4,
+    "reveal_duration": 16.8,
+    "outcome": "goal",
+    "audio": "Original broadcast AAC retained, not dubbed",
+    "review": "Frames inspected before and after finish. Preview stops before outcome; reveal includes the result."
+  },
+  {
+    "id": "b-2109-a",
+    "source": "https://www.sol915.com.ar/colon-no-jugo-bien-la-bombonera-cayo-boca-la-liga-profesional/",
+    "raw_file": "boca-colon21-0.mp4",
+    "preview_start": 3,
+    "preview_duration": 7.4,
+    "reveal_duration": 10.5,
+    "outcome": "woodwork",
+    "audio": "Original broadcast AAC retained, not dubbed",
+    "review": "Frames inspected before and after finish. Preview stops before outcome; reveal includes the result."
+  },
+  {
+    "id": "b-2104-a",
+    "source": "https://www.sol915.com.ar/union-le-gano-boca-se-metio-la-lucha-la-clasificacion/",
+    "raw_file": "boca-union21-goal.mp4",
+    "preview_start": 0,
+    "preview_duration": 4,
+    "reveal_duration": 18.5,
+    "outcome": "goal",
+    "audio": "Original broadcast AAC retained, not dubbed",
+    "review": "Frames inspected before and after finish. Preview stops before outcome; reveal includes the result."
+  },
+  {
+    "id": "b-2206-save-v6",
+    "source": "https://www.sol915.com.ar/union-consiguio-una-victoria-agonica-ante-boca-en-la-bombonera/",
+    "raw_url": "https://www.sol915.com.ar/wp-content/uploads/2022/06/penal-atajado.mp4",
+    "preview_start": 0,
+    "preview_duration": 2.1,
+    "reveal_duration": 21.5,
+    "outcome": "save",
+    "review": "First execution only; saved by Garcia. Later retake disclosed both before play and after answer. Original TNT broadcast audio."
+  }
+]

@@ -1,0 +1,12 @@
+**/node_modules/
+**/.env*
+!**/.env.example
+**/.wrangler/
+**/.netlify/
+**/.sites-runtime/
+**/.DS_Store
+private-data/
+history/
+*.bundle
+*.pem
+*.key

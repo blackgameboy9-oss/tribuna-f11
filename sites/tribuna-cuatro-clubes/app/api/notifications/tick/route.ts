@@ -1,0 +1,2 @@
+import {dispatchNotifications,pushEnv,hash} from '../../../../lib/push-server';
+export async function POST(request:Request){const secret=pushEnv().NOTIFY_CRON_SECRET;const value=request.headers.get('Authorization')||'';if(!secret||await hash(value)!==await hash('Bearer '+secret))return Response.json({error:'No autorizado'},{status:403});try{return Response.json(await dispatchNotifications(),{headers:{'Cache-Control':'no-store'}})}catch{return Response.json({error:'No se pudo completar la consulta'},{status:503})}}
