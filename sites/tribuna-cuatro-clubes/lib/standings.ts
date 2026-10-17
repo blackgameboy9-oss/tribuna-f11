@@ -1,4 +1,5 @@
 import {spanishStandingNote,zoneQualification,annualQualification} from './qualifications';
+import {tableCompetitionById} from './competitions';
 import {clubs} from './club-catalog';
 import {plain} from './news';
 import {getOlimpo} from './olimpo';
@@ -45,3 +46,14 @@ const club=clubs[slug];if(!club)throw Error('Club no encontrado');
  const tables=[...(domestic?.tables||[]),...settled.flatMap(r=>r.status==='fulfilled'&&r.value?[r.value]:[])];
  if(!tables.length)throw Error('No hay tablas disponibles para este club en la fuente.');
  return {tables,partial:club.league==='arg.1'?!!domestic?.partial||!domestic:!tables.some(t=>t.id===club.league),updatedAt:new Date().toISOString()};}
+
+// Competition tables independent of a user's four favourite clubs.
+export async function getCompetitionStandings(leagueId:string){
+ if(leagueId==='arg.1')return argentinaTables(-1);
+ if(leagueId==='arg.federal')return getStandings('olimpo');
+ const league=tableCompetitionById[leagueId];
+ if(!league)throw Error('Competición no disponible');
+ const r=await source(`https://site.api.espn.com/apis/v2/sports/soccer/${leagueId}/standings?lang=es&region=ar`);
+ const groups=normalizeStandings(JSON.parse(r.data.text),-1);if(!groups.length)throw Error('La fuente no publicó posiciones para esta competición.');
+ return {tables:[{id:leagueId,name:league.name,groups,source:'ESPN',url:`https://www.espn.com.ar/futbol/posiciones/_/liga/${leagueId}`,updatedAt:new Date(r.at).toISOString(),stale:r.stale}],updatedAt:new Date(r.at).toISOString()};
+}

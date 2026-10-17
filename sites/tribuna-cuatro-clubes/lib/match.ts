@@ -1,3 +1,4 @@
+import {playerMatchAssists} from './match-assists';
 import {matchPreview} from './match-preview';
 import {matchGoals} from './match-goals';
 import {matchCommentary} from './match-commentary';
@@ -17,7 +18,7 @@ const substitutions=matchSubstitutions(data,rosters);
 const period=Number(header.competitions?.[0]?.status?.period)||1,base=[0,2700,5400,6300][period-1];const kickoff=[...(data.keyEvents||[]),...(data.commentary||[]).map((c:any)=>c.play)].find((p:any)=>p?.type?.type==='kickoff'&&Number(p.period?.number)===period&&p.wallclock);if(event.clockInfo.running&&kickoff&&base!=null){const elapsed=base+(observedAt-Date.parse(kickoff.wallclock))/1000;if(elapsed>=base&&event.clockInfo.seconds!=null&&Math.abs(elapsed-event.clockInfo.seconds)<120)event.clockInfo.seconds=elapsed;}
 
 const actions=matchCommentary(data);
-event.goals=matchGoals(data);
+event.goals=matchGoals(data);event.assists=playerMatchAssists(data);
 return {event,preview:matchPreview(data,event),rosters,actions,substitutions,statistics:matchStatistics(data),momentum:buildMomentum(data),possession:matchPossession(data)};}
 export function pitchRows(roster:any){const starters=(roster.players||[]).filter((p:any)=>p.starter);if(!starters.length)return {rows:[],exact:false};const keeper=starters.find((p:any)=>/goalkeeper|arquero|portero/i.test(p.positionKey+' '+p.position))||starters.find((p:any)=>p.formationPlace===1);const field=starters.filter((p:any)=>p!==keeper);const numbers=String(roster.formation||'').split('-').map(Number);const exact=numbers.length>=2&&numbers.every(x=>x>0&&x<=6)&&numbers.reduce((a,b)=>a+b,0)===field.length;
 function depth(p:any){const k=String(p.positionKey||p.position).toLowerCase();if(/wing.*back|carrilero/.test(k))return 2;if(/defender|\bback\b|defensor|lateral/.test(k))return 1;if(/defensive.*mid|mediocampista defensivo/.test(k))return 2;if(/attacking.*mid|mediocampista ofensivo/.test(k))return 4;if(/midfielder|mediocampista/.test(k))return 3;if(/wing|forward|striker|atacante|delantero/.test(k))return 5;return p.formationPlace>=7?4:2}

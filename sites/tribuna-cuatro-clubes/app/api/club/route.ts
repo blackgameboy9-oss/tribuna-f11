@@ -1,3 +1,4 @@
+import {matchGoals} from '../../../lib/match-goals';
 import {isBarcelonaFootballNews,isClubNews} from '../../../lib/news-relevance';
 import {correctOlimpoSchedule} from '../../../lib/fixtures';
 import {getOlimpo} from '../../../lib/olimpo';
@@ -7,6 +8,9 @@ export async function GET(request:Request){const slug=new URL(request.url).searc
  const paths=[`all/teams/${club.id}/schedule?lang=es&region=ar`,`all/teams/${club.id}/schedule?fixture=true&lang=es&region=ar`,`all/news?team=${club.id}&lang=es&region=ar&limit=12`];
  const results=await Promise.allSettled(paths.map(p=>upstream(p,30000)));const get=(i:number)=>results[i].status==='fulfilled'?(results[i] as PromiseFulfilledResult<any>).value:null;
  const past=get(0),future=get(1),news=get(2);if(!past&&!future&&!news){if(slug==='olimpo')return Response.json({club:slug,updatedAt:new Date().toISOString(),partial:true,events:correctOlimpoSchedule([]),news:[],coverage:'La fuente no respondió. Mostramos el próximo horario confirmado.'});return Response.json({error:"La fuente no respondió"},{status:502});}const events=[...(past?.data.events||[]).map((e:any)=>({...e,clockObservedAt:past.at})),...(future?.data.events||[]).map((e:any)=>({...e,clockObservedAt:future.at}))];const unique=[...new Map(events.map((e:any)=>[e.id,e])).values()].map(normalize);
+ // Enrich the five recent results and live match with verified scorers/assists.
+ const recent=unique.filter((e:any)=>e.status==='in'||e.status==='post').sort((a:any,b:any)=>Number(b.status==='in')-Number(a.status==='in')||Date.parse(b.date)-Date.parse(a.date)).slice(0,6);
+ await Promise.all(recent.map(async(e:any)=>{try{const summary=await upstream(`all/summary?event=${e.id}&lang=es&region=ar`,30000);e.goals=matchGoals(summary.data)}catch{}}));
  const articles=(news?.data.articles||[]).filter((a:any)=>a.categories?.some((c:any)=>c.type==='team'&&String(c.teamId||c.uid?.split('~t:')[1])===String(club.id))||isClubNews({title:a.headline},club)).map((a:any)=>({id:a.id,title:a.headline,date:a.published,image:a.images?.[0]?.url,url:a.links?.web?.href,source:a.source||'ESPN'})).filter((a:any)=>a.url?.startsWith('https:')&&(slug!=='barcelona'||isBarcelonaFootballNews(a))).sort((a:any,b:any)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,8);
  return Response.json({club:slug,updatedAt:new Date(Math.min(...[past,future,news].filter(Boolean).map(x=>x.at))).toISOString(),partial:results.some(x=>x.status==='rejected'),stale:[past,future,news].some(x=>x?.stale),events:slug==='olimpo'?correctOlimpoSchedule(unique):unique,news:articles,coverage:slug==='olimpo'?'Cobertura parcial: esta fuente incluye Copa Argentina, pero no ofrece el seguimiento completo del Federal A. Las fechas de cada partido y noticia indican su antigüedad.':null},{headers:{'Cache-Control':'public, max-age=30'}});
 }

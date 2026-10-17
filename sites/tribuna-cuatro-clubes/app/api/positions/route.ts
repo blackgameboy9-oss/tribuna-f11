@@ -1,0 +1,2 @@
+import {domesticPositions} from '../../../lib/domestic-positions';
+export async function GET(request:Request){const ids=[...new Set((new URL(request.url).searchParams.get('teams')||'').split(',').filter(Boolean))];if(!ids.length||ids.length>40||ids.some(id=>!/^\d{1,10}$/.test(id)))return Response.json({error:'Equipos inválidos'},{status:400});try{return Response.json(await domesticPositions(ids),{headers:{'Cache-Control':'public, max-age=20'}})}catch{return Response.json({error:'No pudimos consultar las posiciones.'},{status:502})}}
