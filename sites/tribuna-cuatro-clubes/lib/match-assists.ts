@@ -1,7 +1,8 @@
+import {isConfirmedGoalType} from './goal-types';
 const folded=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 // Only explicit provider attribution, never assign team assist totals to a goal.
 export function goalAssist(play:any,data:any,teamId:string,scorerId?:string){
- if(play.type?.type!=='goal')return null;
+ if(!isConfirmedGoalType(play.type?.type||'')||!/^(?:goal)(?:---|$)/.test(play.type?.type||''))return null;
  const participants=play.participants||[];
  const explicit=participants.find((p:any)=>/^(assist|assister|assisting|assistant)$/i.test(p.type||p.role||''));
  if(explicit?.athlete?.displayName&&String(explicit.athlete.id)!==scorerId)return {name:explicit.athlete.displayName,id:explicit.athlete.id||'',source:'participant'};

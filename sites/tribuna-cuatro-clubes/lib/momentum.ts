@@ -1,9 +1,10 @@
+import {isConfirmedGoalType} from './goal-types';
 // An event-based estimate of attacking activity, not possession, xG or provider momentum.
 const clean=(s:string)=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const starts=[0,45,90,105],lengths=[45,45,15,15];
 export function attackWeight(kind:string){
  if(/own-goal|shootout/.test(kind))return 0;
- if(/^goal(?:---|$)|^penalty---scored$/.test(kind))return 3;
+ if(isConfirmedGoalType(kind))return 3;
  if(kind==='shot-hit-woodwork')return 2.5;
  if(kind==='shot-on-target'||/^penalty---(?:saved|missed)$/.test(kind))return 2;
  if(kind==='shot-blocked')return 1.2;
@@ -41,7 +42,7 @@ export function buildMomentum(data:any){
  const attacks:any[]=[];
  for(const p of all){const kind=p.type?.type||'',weight=attackWeight(kind);if(!weight)continue;
   const side=p.team?.id!=null?teams.findIndex(t=>t.id===String(p.team.id)):teams.findIndex(t=>t.aliases.includes(clean(p.team?.displayName||'')));
-  if(side<0)continue;attacks.push({id:String(p.id),side,period:p.periodNo,minute:p.minute,weight,kind,clock:p.clock?.displayValue||Math.ceil(p.minute)+"'",goal:/^goal(?:---|$)|^penalty---scored$/.test(kind),shot:kind!=='corner-awarded'});
+  if(side<0)continue;attacks.push({id:String(p.id),side,period:p.periodNo,minute:p.minute,weight,kind,clock:p.clock?.displayValue||Math.ceil(p.minute)+"'",goal:isConfirmedGoalType(kind),shot:kind!=='corner-awarded'});
  }
  const shots=attacks.filter(a=>a.shot).length,corners=attacks.length-shots;
  const elapsed=durations.reduce((a,b)=>a+b,0),required=complete||elapsed>=45?6:3;

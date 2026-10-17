@@ -9,6 +9,10 @@ const scorer={id:'10',displayName:'El Goleador'},assistant={id:'11',displayName:
 const goal={id:'g1',type:{type:'goal'},clock:{displayValue:"12'"},team:{id:'1'},participants:[{athlete:scorer}]};
 const base={header:{competitions:[{competitors:[{id:'1'},{id:'2'}]}]},rosters:[{team:{id:'1'},roster:[{athlete:scorer},{athlete:assistant}]}],keyEvents:[goal],commentary:[{text:'Gol. Asistencia de Ángel Pase con un pase en profundidad.',play:{...goal,team:{displayName:'A'}}}]};
 let goals=matchGoals(base);assert.equal(goals.length,1);assert.equal(goals[0].assist.name,'Ángel Pase');
+const {isConfirmedGoalType}=await loadTS('lib/goal-types.ts');
+for(const kind of ['goal---header','goal---free-kick','goal---volley']){const headed=matchGoals({...base,keyEvents:[{...goal,type:{type:kind}}],commentary:[]});assert.equal(headed.length,1);assert.equal(headed[0].player,'El Goleador');assert(isConfirmedGoalType(kind));}
+for(const kind of ['goal-disallowed','goal---disallowed','goal---cancelled','shot-hit-woodwork','penalty---missed'])assert.equal(isConfirmedGoalType(kind),false);
+assert.equal(matchGoals({...base,keyEvents:[{...goal,type:{type:'goal---header'}}],commentary:[{text:'Asistencia de Ángel Pase.',play:{...goal,type:{type:'goal---header'}}}]})[0].assist.name,'Ángel Pase');
 assert.equal(matchGoals({...base,commentary:[]})[0].assist,null,'No asignar asistentes sin atribución');
 assert.equal(matchGoals({...base,commentary:[{text:'Asistencia de Desconocido con un pase.',play:goal}]})[0].assist,null);
 assert.equal(matchGoals({...base,keyEvents:[{...goal,type:{type:'penalty---scored'}}],commentary:[]})[0].assist,null);
