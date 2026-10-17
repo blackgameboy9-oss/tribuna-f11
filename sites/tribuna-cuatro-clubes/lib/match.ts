@@ -1,3 +1,4 @@
+import {matchPreview} from './match-preview';
 import {matchGoals} from './match-goals';
 import {matchCommentary} from './match-commentary';
 import {playerCardTotals,attachPlayerCards} from './player-cards';
@@ -17,7 +18,7 @@ const period=Number(header.competitions?.[0]?.status?.period)||1,base=[0,2700,54
 
 const actions=matchCommentary(data);
 event.goals=matchGoals(data);
-return {event,rosters,actions,substitutions,statistics:matchStatistics(data),momentum:buildMomentum(data),possession:matchPossession(data)};}
+return {event,preview:matchPreview(data,event),rosters,actions,substitutions,statistics:matchStatistics(data),momentum:buildMomentum(data),possession:matchPossession(data)};}
 export function pitchRows(roster:any){const starters=(roster.players||[]).filter((p:any)=>p.starter);if(!starters.length)return {rows:[],exact:false};const keeper=starters.find((p:any)=>/goalkeeper|arquero|portero/i.test(p.positionKey+' '+p.position))||starters.find((p:any)=>p.formationPlace===1);const field=starters.filter((p:any)=>p!==keeper);const numbers=String(roster.formation||'').split('-').map(Number);const exact=numbers.length>=2&&numbers.every(x=>x>0&&x<=6)&&numbers.reduce((a,b)=>a+b,0)===field.length;
 function depth(p:any){const k=String(p.positionKey||p.position).toLowerCase();if(/wing.*back|carrilero/.test(k))return 2;if(/defender|\bback\b|defensor|lateral/.test(k))return 1;if(/defensive.*mid|mediocampista defensivo/.test(k))return 2;if(/attacking.*mid|mediocampista ofensivo/.test(k))return 4;if(/midfielder|mediocampista/.test(k))return 3;if(/wing|forward|striker|atacante|delantero/.test(k))return 5;return p.formationPlace>=7?4:2}
 function side(p:any){const k=String(p.positionKey||p.position).toLowerCase();if(/left|izquier/.test(k))return /center|central/.test(k)?-.4:-1;if(/right|derech/.test(k))return /center|central/.test(k)?.4:1;const sideByPlace:Record<number,number>={2:1,3:-1,5:.4,6:-.4,7:1,11:-1};return sideByPlace[p.formationPlace]||0}

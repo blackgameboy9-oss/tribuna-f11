@@ -20,12 +20,14 @@ for(let day=0;day<120;day++){
  assert.deepEqual(E.totals(state,date),{correct:16,wrong:0,done:16});assert.deepEqual(E.read(JSON.stringify(state)),state);assert.equal(E.streak(history,now),day+1);
 }
 const now=Date.parse('2026-10-15T12:00:00Z'),date=E.dayInfo(now).date;
+const realNow=Date.now;Date.now=()=>now;
 const old3={video:{correct:true,answer:'old question'},memory:{correct:true,answer:'x'},lineup:{correct:true,answer:[]}},old5={...old3,trajectory:{correct:true,answer:'x'},timeline:{correct:true,answer:[]}},old8={...old5,video2:{correct:true,answer:'old question 2'},video3:{correct:true,answer:'old question 3'},kit:{correct:true,answer:[]},shirtDraft:{id:'x',answers:['a']}};
 for(const [version,payload,required]of [[1,old3,3],[2,old5,5],[3,old8,7],[4,old8,7]]){
  const previous=E.read({version,days:{'2026-10-14':{river:payload}}});assert.equal(E.streak(previous,now),1);assert.equal(previous.days['2026-10-14']._required,required);
 }
 const migrated=E.read({version:3,days:{[date]:{river:old8}}});assert.equal(E.totals(migrated,date).done,3);for(const k of E.VIDEO_KINDS)assert.equal(E.result(migrated,date,'river',k),null);assert.equal(migrated.days[date].river.kit,undefined);assert.equal(migrated.days[date].river.shirtDraft,undefined);assert.equal(E.result(migrated,date,'river','memory').answer,'x');
 assert.equal(E.record(E.empty(),date,'river','kit',[],data,now).saved,false);assert.equal(E.record(E.empty(),date,'river','video',E.challenges(date,'river',data).video.answer,data,now+86400000).reason,'date');
+Date.now=realNow;
 let clipPairs=0;
 for(const club of ['river','boca'])for(const clip of data[club].videos){
  for(const file of [clip.preview,clip.reveal,clip.poster])assert(fs.statSync(root+file).size>100);
@@ -37,7 +39,7 @@ const nodes=new Map(),storage=new Map();
 function node(key){if(nodes.has(key))return nodes.get(key);const el={innerHTML:'',textContent:'',value:'',disabled:false,hidden:false,dataset:{},style:{setProperty(){}},classList:{toggle(){}},setAttribute(){},remove(){},appendChild(){},select(){},focus(){},scrollIntoView(){},play:()=>Promise.resolve(),currentTime:0};nodes.set(key,el);return el}
 const clubButtons=['river','boca'].map(club=>{const e=node('club:'+club);e.dataset.club=club;return e});
 function all(sel){if(sel==='[data-club]')return clubButtons;const attr=sel.match(/^\[([^\]]+)\]$/)?.[1];if(!attr)return[];const html=[...nodes.values()].map(n=>n.innerHTML).join(''),out=[];for(const m of html.matchAll(/<(button|select)\b([^>]*)>/g)){const a={};for(const r of m[2].matchAll(/([\w-]+)="([^"]*)"/g))a[r[1]]=r[2];if(!(attr in a))continue;const e=node(attr+':'+a[attr]+':'+(a['data-index']||''));e.dataset={};for(const [k,v]of Object.entries(a))if(k.startsWith('data-'))e.dataset[k.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=v;e.disabled=m[2].includes('disabled');out.push(e)}return out}
-const context={document:{getElementById:node,querySelectorAll:all,addEventListener(){},body:node('body'),createElement:()=>node('new')},window:{addEventListener(){}},matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},navigator:{clipboard:{writeText:async()=>{}}},setInterval:()=>1,console};vm.createContext(context);for(const f of ['data.js','engine.js','app.js'])vm.runInContext(fs.readFileSync(root+f,'utf8'),context);const run=s=>vm.runInContext(s,context);
+const shareCards=[];const context={TribunaShare:{mount:(el,options)=>shareCards.push(options)},document:{getElementById:node,querySelectorAll:all,addEventListener(){},body:node('body'),createElement:()=>node('new')},window:{addEventListener(){}},matchMedia:()=>({matches:true}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},navigator:{clipboard:{writeText:async()=>{}}},setInterval:()=>1,console};vm.createContext(context);for(const f of ['data.js','engine.js','app.js'])vm.runInContext(fs.readFileSync(root+f,'utf8'),context);const run=s=>vm.runInContext(s,context);
 assert.equal(node('correct-count').textContent,0);assert(all('[data-answer]').every(e=>e.disabled));node('clip').onended();assert(run('watched[watchedKey()]'));
 const oldEnded=node('clip').onended;run("kind='video2';selection=null;render()");oldEnded();assert(!run('watched[watchedKey()]'));assert(all('[data-answer]').every(e=>e.disabled));
 for(const club of ['river','boca'])for(const kind of E.KINDS){
@@ -45,6 +47,7 @@ for(const club of ['river','boca'])for(const kind of E.KINDS){
  run(kind==='lineup'?'selection=challenge().missing.map(p=>challenge().players[p].name)':kind==='timeline'?'selection=challenge().events.map(e=>e.id)':'selection=challenge().answer');node('confirm').onclick();
 }
 assert.equal(run('Daily.totals(state,date).correct'),16);assert(node('day-summary').innerHTML.includes('FECHA COMPLETA'));assert.equal(run('Daily.totals(Daily.read(localStorage.getItem(KEY)),date).done'),16);assert(!/iframe|youtube/.test(node('stage').innerHTML));
+assert(shareCards.length>0);assert.equal(shareCards.at(-1).title,'La Fecha');assert(!shareCards.at(-1).text.includes(data.river.videos[0].explanation));
 assert(!E.KINDS.includes('kit'));assert(!fs.readFileSync(root+'index.html','utf8').includes('kits.js'));assert(!fs.existsSync(root+'kits.js'));for(const cl of ['river','boca'])assert.equal(data[cl].kits,undefined);
 console.log(JSON.stringify({answersAcross120Days:answered,threeDistinctOutcomesDaily:true,outcomeOnlyQuestions:true,legacyOtherProgressPreserved:true,videoSlotsIndependent:true,clipPairsWithAudio:clipPairs,uiFlowCompleted:16,jerseyGameRemoved:true}));
 

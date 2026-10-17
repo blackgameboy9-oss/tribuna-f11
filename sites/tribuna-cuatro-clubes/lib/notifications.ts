@@ -28,13 +28,14 @@ export function diffMatch(old:Snapshot|undefined,current:Snapshot,now=Date.now()
 export function allowsAlert(options:AlertOptions,kind:AlertKind){return kind==='correction'?options.goal:options[kind];}
 const memory=new Map<string,{at:number;data:any}>();
 async function provider(path:string){const old=memory.get(path);if(old&&Date.now()-old.at<20000)return old.data;const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+path,{signal:AbortSignal.timeout(7500),headers:{Accept:'application/json'}});if(!r.ok)throw Error('Fuente no disponible');const data=await r.json();memory.set(path,{at:Date.now(),data});return data;}
-export async function matchSnapshots(keys:string[],now=Date.now()){
+export async function matchSnapshots(keys:string[],now=Date.now(),watched:string[]=[]){
  const errors:string[]=[];const events=new Map<string,any>();
  await Promise.all(validFavorites(keys).map(async key=>{const club=clubs[key];if(key==='olimpo'){errors.push(key);return;}
   const r=await Promise.allSettled([provider(`all/teams/${club.id}/schedule?lang=es&region=ar`),provider(`all/teams/${club.id}/schedule?fixture=true&lang=es&region=ar`)]);
   if(r.every(v=>v.status==='rejected')){errors.push(key);return;}
   for(const result of r)if(result.status==='fulfilled')for(const raw of result.value.events||[]){const event=normalize(raw),time=Date.parse(event.date);if(!Number.isFinite(time)||time<now-6*3600000||time>now+3*3600000||!event.teams.some((t:any)=>String(t.id)===String(club.id)))continue;events.set(event.id,{event,club:key});}
  }));
+ await Promise.all(watched.filter(id=>!events.has(id)).map(async id=>{try{const d=await provider(`all/summary?event=${id}&lang=es&region=ar`);const event=normalize({...d.header,date:d.header?.competitions?.[0]?.date});if(event.teams.length===2)events.set(event.id,{event,club:keys.find(key=>event.teams.some((t:any)=>String(t.id)===String(clubs[key]?.id)))||''});}catch{errors.push(id)}}));
  const snapshots=await Promise.all([...events.values()].map(async({event,club})=>{let stats:any[]=[],penalties:string[]|undefined;if(event.status==='in'||event.status==='post'&&Date.parse(event.date)>now-4*3600000){try{const d=await provider(`all/summary?event=${event.id}&lang=es&region=ar`);stats=d.boxscore?.teams||[];penalties=matchPenalties(d);const fresh=normalize({...d.header,date:d.header?.competitions?.[0]?.date});if(fresh.teams.length===2)event={...event,...fresh};}catch{}}
   const teams=event.teams.map((t:any)=>{const value=stats.find(s=>String(s.team?.id)===String(t.id))?.statistics?.find((s:any)=>s.name==='redCards')?.displayValue;const score=event.status==='pre'?0:t.score==null||t.score===''?null:Number(t.score);return {id:String(t.id),name:t.name,score:Number.isFinite(score)?score:null,red:event.status==='pre'?0:value!=null&&Number.isFinite(Number(value))?Number(value):null};});
   return {id:String(event.id),date:event.date,state:event.status,clock:event.clock||'',statusText:event.statusText||'',club,penalties:event.status==='pre'?[]:penalties,teams} as Snapshot;

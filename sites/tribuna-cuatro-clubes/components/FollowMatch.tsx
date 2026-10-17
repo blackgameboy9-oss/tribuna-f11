@@ -1,0 +1,3 @@
+'use client';
+import {MAX_FOLLOWED_MATCHES} from '../lib/followed-matches';
+export default function FollowMatch({event,followed,onToggle}:{event:any;followed:any[];onToggle:(event:any)=>void}){const saved=followed.some(e=>String(e.id)===String(event.id));if(!/^\d{6,12}$/.test(String(event.id)))return null;return <button className={'follow-match'+(saved?' saved':'')} disabled={!saved&&followed.length>=MAX_FOLLOWED_MATCHES} aria-pressed={saved} onClick={()=>onToggle(event)} title={saved?'Dejar de seguir este partido':`Seguir y recibir avisos con Tribuna abierta (máximo ${MAX_FOLLOWED_MATCHES})`}>{saved?'★ Siguiendo':'☆ Seguir partido'}</button>}
