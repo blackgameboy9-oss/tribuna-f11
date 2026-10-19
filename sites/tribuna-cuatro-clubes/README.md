@@ -6,7 +6,7 @@ Club dashboard for River Plate, FC Barcelona, Arsenal and Olimpo de Bahía Blanc
 - ESPN public site JSON endpoints for schedules (`fixture=true` for upcoming games), results, Spanish team news, and match summaries with confirmed rosters and key events.
 - Solo Ascenso public Olimpo club page for Federal A fixtures, results and linked news. Scoped HTML parser fails closed if the page layout changes, with limited ESPN fallback clearly labeled.
 - No API credentials, paid subscriptions, or app sign-in required by the implementation. Hosting audience follows Sites settings.
-- Browser refresh: 60 seconds while open. Per-isolate upstream caches: 45 seconds ESPN, 180 seconds Solo Ascenso. HTTP responses also use short cache headers. Updates depend on sources and are not latency-guaranteed.
+- Live scores: poll after 10 seconds while visible, refresh on tab/network return, no overlapping polls or browser/CDN API cache. Live ESPN payload cache: 5 seconds, concurrent upstream requests shared, 8-second timeout, stale fallback capped at two minutes and labeled. Historical schedules/news and Solo Ascenso retain longer caches; Federal A is not a guaranteed live feed. Updates depend on the provider and have no end-to-end latency guarantee.
 - Cached upstream fallbacks are explicitly labeled stale. Missing times, lineups and source failures are displayed, never filled with fabricated data.
 - Olimpo dates have no confirmed kickoff time. Internal noon date anchors are only used for sorting; UI suppresses time/countdown on these fixtures.
 - News links point to the original articles. No article body is copied.
@@ -80,3 +80,11 @@ TypeScript noEmit and production build. Data adapters tested with actual source 
 Public alias: https://tribuna-lvd.netlify.app (Netlify project 38463d0a-9c21-49e5-a7cb-5c3379114b18). A forced 200 rewrite proxies all paths to the existing Sites publication, preserving the live server and D1 chat. This is a public address/front door, not a standalone backend migration. The chat origin guard accepts exactly this additional HTTPS origin and continues rejecting other origins. Original URL remains available for the installed Android app. Netlify package: /workspace/scratch/f1c852ebc32b/tribuna-netlify/tribuna-netlify.zip.
 
 Games also use the existing public Netlify address: /trivia/, /ahorcado/, /la-fecha/. Specific prefix rewrites precede the main Tribuna wildcard. Reusable Netlify Drop configuration: deployment/netlify/. Primary Sites publications remain available as proxy origins.
+
+## v52: complete agenda and quicker score reconciliation
+
+- Removed the initial 16-match slice. All matches remain visible, ordered with live games first, followed clubs next and then nearby kickoffs/recent results. League/day/status filters remain available.
+- League scoreboards supplement the selected club calendar. Duplicate upcoming calendar entries can no longer downgrade an in-progress/final event to scheduled. Detailed match summaries now refresh the score/state as well as the scorers, including VAR score reductions. Goal sounds and visible notifications share the short upstream cache.
+- Agenda, club and match endpoints send no-store headers for the browser and CDN. Polling waits for each request before rescheduling, aborts on selection changes/unmount and refreshes when the tab/network resumes. ESPN remains the provider: this does not claim to fix delays within its own feed or replace it with Opta/API-Football.
+- Checked with the real ESPN scoreboard for 18 October 2026: four LaLiga matches, including Real Madrid 4-1 Sevilla (401882839). Regression tests cover that event, 24 visible results, calendar downgrades, summary corrections, shared 5-second cache expiry, stale limits, partial responses and polling lifecycle. Browser visual QA unavailable in this environment.
+- Run `node scripts/check-live-results.mjs`, `node scripts/check-home-render.mjs`, `node scripts/check-notifications.mjs`, `node scripts/check-match-sounds.mjs`, TypeScript and the Sites production build.
