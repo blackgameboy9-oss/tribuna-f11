@@ -1,3 +1,4 @@
+import {scoreSnapshot} from './score-snapshot';
 import {upstream,normalize} from './football';
 import {argentinaDay,shiftDay} from './competitions';
 
@@ -23,12 +24,11 @@ export function mergeSchedules(events:any[]){
  for(const e of events){const old=unique.get(String(e.id));if(!old||(priority[e.status]??0)>=(priority[old.status]??0))unique.set(String(e.id),e);}
  return [...unique.values()];
 }
-export function applyScoreSnapshot(event:any,snapshot:any){
- if(String(event.id)!==String(snapshot.id)||snapshot.teams?.length!==2)return event;
- const ids=event.teams.map((t:any)=>String(t.id));
- if(!snapshot.teams.every((t:any)=>ids.includes(String(t.id))))return event;
- // Don't use malformed scores to wipe an already valid scoreboard.
- if(snapshot.status!=='pre'&&snapshot.teams.some((t:any)=>!/^\d+$/.test(String(t.score??''))))return event;
- return {...event,...snapshot,name:snapshot.name||event.name,league:event.league||snapshot.league,leagueId:event.leagueId||snapshot.leagueId};
-}
+export const applyScoreSnapshot=scoreSnapshot;
 
+export async function currentScoreboard(event:any){
+ const league=event.leagueId;
+ if(!/^[a-z][a-z0-9_.-]{1,50}$/.test(league||'')||!Number.isFinite(Date.parse(event.date))||Math.abs(Date.now()-Date.parse(event.date))>24*3600000)return null;
+ const board=await leagueDay({id:league,name:event.league||league},argentinaDay(Date.parse(event.date))).catch(()=>null);
+ return board?.events.find((e:any)=>String(e.id)===String(event.id))||null;
+}

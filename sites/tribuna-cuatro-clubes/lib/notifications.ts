@@ -1,5 +1,5 @@
 import {upstream} from './football';
-import {LIVE_TTL,LIVE_OPTIONS,mergeSchedules} from './live-results';
+import {LIVE_TTL,LIVE_OPTIONS,mergeSchedules,applyScoreSnapshot} from './live-results';
 import {matchPenalties} from './match-penalties';
 import {clubs,validFavorites} from './club-catalog';
 import {normalize} from './football';
@@ -37,7 +37,7 @@ export async function matchSnapshots(keys:string[],now=Date.now(),watched:string
   for(const result of r)if(result.status==='fulfilled')for(const raw of result.value.events||[]){const event=normalize(raw),time=Date.parse(event.date);if(!Number.isFinite(time)||time<now-6*3600000||time>now+3*3600000||!event.teams.some((t:any)=>String(t.id)===String(club.id)))continue;const old=events.get(event.id);events.set(event.id,{event:old?mergeSchedules([old.event,event])[0]:event,club:key});}
  }));
  await Promise.all(watched.filter(id=>!events.has(id)).map(async id=>{try{const d=await provider(`all/summary?event=${id}&lang=es&region=ar`);const event=normalize({...d.header,date:d.header?.competitions?.[0]?.date});if(event.teams.length===2)events.set(event.id,{event,club:keys.find(key=>event.teams.some((t:any)=>String(t.id)===String(clubs[key]?.id)))||''});}catch{errors.push(id)}}));
- const snapshots=await Promise.all([...events.values()].map(async({event,club})=>{let stats:any[]=[],penalties:string[]|undefined;if(event.status==='in'||Date.parse(event.date)<=now+60000&&Date.parse(event.date)>now-4*3600000){try{const d=await provider(`all/summary?event=${event.id}&lang=es&region=ar`);stats=d.boxscore?.teams||[];penalties=matchPenalties(d);const fresh=normalize({...d.header,date:d.header?.competitions?.[0]?.date});if(fresh.teams.length===2)event={...event,...fresh};}catch{}}
+ const snapshots=await Promise.all([...events.values()].map(async({event,club})=>{let stats:any[]=[],penalties:string[]|undefined;if(event.status==='in'||Date.parse(event.date)<=now+60000&&Date.parse(event.date)>now-4*3600000){try{const d=await provider(`all/summary?event=${event.id}&lang=es&region=ar`);stats=d.boxscore?.teams||[];penalties=matchPenalties(d);const fresh=normalize({...d.header,date:d.header?.competitions?.[0]?.date});if(fresh.teams.length===2)event=applyScoreSnapshot(event,fresh);}catch{}}
   const teams=event.teams.map((t:any)=>{const value=stats.find(s=>String(s.team?.id)===String(t.id))?.statistics?.find((s:any)=>s.name==='redCards')?.displayValue;const score=event.status==='pre'?0:t.score==null||t.score===''?null:Number(t.score);return {id:String(t.id),name:t.name,score:Number.isFinite(score)?score:null,red:event.status==='pre'?0:value!=null&&Number.isFinite(Number(value))?Number(value):null};});
   return {id:String(event.id),date:event.date,state:event.status,clock:event.clock||'',statusText:event.statusText||'',club,penalties:event.status==='pre'?[]:penalties,teams} as Snapshot;
  }));
